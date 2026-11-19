@@ -1,0 +1,2 @@
+# STUDY CASE 6
+
