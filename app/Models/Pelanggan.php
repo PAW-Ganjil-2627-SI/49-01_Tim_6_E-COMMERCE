@@ -8,9 +8,14 @@ class Pelanggan extends Model
 {
     public $timestamps = false;
 
-    protected $table = 'Pelanggan';
+    protected $table = 'pelanggan';
+
+    protected $primaryKey = 'id';
+    public $incrementing = false;
+    protected $keyType = 'string';
 
     protected $fillable = [
+        'id',
         'nama',
         'email',
         'no_hp',
