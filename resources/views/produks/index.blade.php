@@ -20,7 +20,7 @@
             <input type="search" name="search" value="{{ request('search') }}" placeholder="Cari nama produk atau merek...">
         </form>
         <span class="product-count">
-            Total <strong>{{ count($produk) }}</strong> produk
+            Total <strong>{{ count($produks) }}</strong> produk
         </span>
     </section>
 
@@ -32,7 +32,7 @@
             <span>AKSI</span>
         </div>
 
-        @forelse ($produk as $p)
+        @forelse ($produks as $p)
         <article class="product-row">
             <div class="product-identity">
                 <div class="product-thumb">

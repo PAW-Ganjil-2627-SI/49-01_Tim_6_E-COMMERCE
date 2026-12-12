@@ -12,7 +12,7 @@ class ProdukController extends Controller
     {
         $keyword = $request->input('search');
         
-        $produk = Produk::when($keyword, function ($query, $keyword) {
+        $produks = Produk::when($keyword, function ($query, $keyword) {
             return $query->where('nama_produk', 'like', "%{$keyword}%")
                          ->orWhere('merek', 'like', "%{$keyword}%");
         })->orderBy('id', 'desc')->get();
@@ -21,7 +21,7 @@ class ProdukController extends Controller
     }
 
     // STORE: Menyimpan produk baru (bisa untuk handle modal tambah)
-    public function store(Request $request, Produk $produk)
+    public function store(Request $request, Produk $produks)
     {
         $request->validate([
             'nama_produk' => 'required|string|max:100',
@@ -33,13 +33,13 @@ class ProdukController extends Controller
             'berat'       => 'required|integer|min:0',
         ]);
 
-        $produk->create($request->all());
+        $produks->create($request->all());
 
         return redirect()->route('produks.index')->with('success', 'Produk berhasil ditambahkan.');
     }
 
     // UPDATE: Memperbarui data produk
-    public function update(Request $request, Produk $produk)
+    public function update(Request $request, Produk $produks)
     {
         $request->validate([
             'nama_produk' => 'required|string|max:100',
@@ -51,15 +51,15 @@ class ProdukController extends Controller
             'berat'       => 'required|integer|min:0',
         ]);
 
-        $produk->update($request->all());
+        $produks->update($request->all());
 
         return redirect()->route('produks.index')->with('success', 'Produk berhasil diperbarui.');
     }
 
     // DESTROY: Menghapus produk
-    public function destroy(Produk $produk)
+    public function destroy(Produk $produks)
     {
-        $produk->delete();
+        $produks->delete();
 
         return redirect()->route('produks.index')->with('success', 'Produk berhasil dihapus.');
     }
