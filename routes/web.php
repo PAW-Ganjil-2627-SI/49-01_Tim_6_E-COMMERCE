@@ -73,3 +73,7 @@ Route::get('/', function () {
 });
 
 Route::resource('produks', ProdukController::class);
+
+Route::get('/api/produks', function () {
+    return \App\Models\Produk::all();
+});
