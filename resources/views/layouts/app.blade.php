@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 <head>
@@ -30,3 +30,5 @@
 
 </body>
 </html>
+
+
