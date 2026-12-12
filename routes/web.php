@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PelangganController;
-
-
+use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\KurirController;
 
 
@@ -69,3 +68,8 @@ Route::middleware('auth')->group(function () {
 Route::resource('kurir', KurirController::class)
     ->except(['show']);
 
+Route::get('/', function () {
+    return redirect()->route('produks.index');
+});
+
+Route::resource('produks', ProdukController::class);
