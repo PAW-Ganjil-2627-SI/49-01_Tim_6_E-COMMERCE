@@ -77,3 +77,11 @@ Route::resource('produks', ProdukController::class);
 Route::get('/api/produks', function () {
     return \App\Models\Produk::all();
 });
+
+Route::get('/api/pelanggan', function () {
+    return \App\Models\Pelanggan::all();
+});
+
+Route::get('/api/kurirs', function () {
+    return \App\Models\Kurir::all();
+});
