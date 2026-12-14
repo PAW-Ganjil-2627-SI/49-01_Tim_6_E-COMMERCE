@@ -19,3 +19,8 @@ Route::put('/voucher/{id}', [VoucherController::class, 'update']);
 Route::delete('/voucher/{id}', [VoucherController::class, 'destroy']);
 
 Route::get('/voucher/create', [VoucherController::class, 'create']);
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/vouchers', function () {
+    return \App\Models\Voucher::all();
+});
