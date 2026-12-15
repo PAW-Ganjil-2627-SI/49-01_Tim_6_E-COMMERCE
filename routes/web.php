@@ -1,31 +1,38 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\KurirController;
 
-
-
+// Halaman utama
 Route::get('/', function () {
-    return redirect()->route('kurir.index');
+    return redirect()->route('produks.index');
 });
 
-
+// CRUD Kurir
 Route::resource('kurir', KurirController::class)
     ->except(['show']);
 
-// Halaman utama
-Route::get('/', function () {
-    return redirect()->route('login');
+// CRUD Produk
+Route::resource('produks', ProdukController::class);
+
+// API publik
+Route::get('/api/produks', function () {
+    return response()->json(\App\Models\Produk::all());
 });
 
-// LOGIN DAN REGISTER
-// Hanya bisa diakses pengguna yang belum login
-Route::middleware('guest')->group(function () {
+Route::get('/api/pelanggan', function () {
+    return response()->json(\App\Models\Pelanggan::all());
+});
 
+Route::get('/api/kurirs', function () {
+    return response()->json(\App\Models\Kurir::all());
+});
+
+// Login dan Register
+Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
@@ -37,13 +44,10 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/register', [AuthController::class, 'register'])
         ->name('register.process');
-
 });
 
-// HALAMAN YANG MEMBUTUHKAN LOGIN
+// Halaman yang membutuhkan login
 Route::middleware('auth')->group(function () {
-
-    // CRUD PELANGGAN
     Route::get('/pelanggan', [PelangganController::class, 'index'])
         ->name('pelanggan.index');
 
@@ -59,29 +63,6 @@ Route::middleware('auth')->group(function () {
     Route::put('/pelanggan/update/{id}', [PelangganController::class, 'update'])
         ->name('pelanggan.update');
 
-    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
-});
-
-Route::resource('kurir', KurirController::class)
-    ->except(['show']);
-
-Route::get('/', function () {
-    return redirect()->route('produks.index');
-});
-
-Route::resource('produks', ProdukController::class);
-
-Route::get('/api/produks', function () {
-    return \App\Models\Produk::all();
-});
-
-Route::get('/api/pelanggan', function () {
-    return \App\Models\Pelanggan::all();
-});
-
-Route::get('/api/kurirs', function () {
-    return \App\Models\Kurir::all();
 });
